@@ -22,6 +22,9 @@ Esta carpeta trae el paquete **Diseño 3G v2.1.0** copiado (vendorizado) desde `
   «Tu cuenta» (Cuentas 3G). Cada app se ve con su mosaico (familia del isologo) en vez de los cuadros de colores.
 - **Sin `G3.configurar`:** `admin-3g.js` ya no pone `location.origin + '/admin'` como dirección propia. El paquete trae
   `https://admin.3gvelarias.com/admin`; desde otro dominio (el de Railway), «Estás aquí» lleva al oficial y no al de paso.
+- **Íconos de la app:** pestaña y «Agregar a inicio» del iPhone con el ícono «admin-sitio» del kit de íconos
+  (`Plataforma-3G/iconos-apps/final/admin-sitio/`, copiado entero en `../iconos/`, se sirve en `/admin/iconos/`). Se quitó
+  `icono-oscuro.svg` (nadie más lo usaba). El sitio público (`frontend/`) no cambia.
 - **Revisar la copia:** `node Plataforma-3G/diseno-3g/herramientas/verificar-sistemas.mjs backend/src/admin-public/diseno-3g`
   (corre el JS y lo compara con `sistemas.json`; sale con código 1 si algo falla).
 
@@ -36,7 +39,7 @@ Esta carpeta trae el paquete **Diseño 3G v2.1.0** copiado (vendorizado) desde `
 - **Ajustes propios:** botón «Entrar» y botón «Entrar con tu cuenta 3G» con la esquina de v2 (`--g3-r-boton`); el aviso
   informativo de Cuenta 3G en azul de información (`--g3-info`), ya no en el color de acción. El resto de `admin-3g.css` ya
   era solo tokens.
-- **Icono de pestaña:** `icono-oscuro.svg` de `marca/` v2 (cuadro `#0E1414`).
+- **Icono de pestaña:** `icono-oscuro.svg` de `marca/` v2 (cuadro `#0E1414`). Desde v2.1.0, el del kit de íconos (arriba).
 - **No cambia:** el respaldo viejo (Tailwind por CDN y `#C41E3A`) sigue igual, solo se ve si el paquete no carga.
 
 ## Rediseño 2 (nov-2026): diseño FIJO
@@ -66,7 +69,7 @@ Para actualizar el paquete: copia de nuevo los tres archivos del paquete y la ca
   original** de 3G (letras blancas y el cuadro rojo #BE202E) incrustado sobre un cuadro oscuro #111614, con el texto «3G» del
   HTML solo para lectores de pantalla; y el token claro `--g3-rojo-3g` pasa de #c4122f a **#be202e** (el oscuro #d9203d no
   cambia). El riel y la barra de celular del panel ya usaban `.g3-logo-marca`.
-- Icono de pestaña de `index.html` y `login.html`: `/admin/icono-oscuro.svg` (de `Plataforma-3G/diseno-3g/marca/`). Antes el
+- Icono de pestaña de `index.html` y `login.html`: `/admin/icono-oscuro.svg` (de `Plataforma-3G/diseno-3g/marca/`; quitado en v2.1.0). Antes el
   panel usaba un emoji y la entrada no tenía. El logotipo de la entrada (`assets/residencial/logo.svg`) no cambió.
 
 ## Diseño 3G v1.1.0 (12-oct-2026): qué cambió para este sistema
