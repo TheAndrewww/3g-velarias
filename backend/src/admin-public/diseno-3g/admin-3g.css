@@ -1,5 +1,5 @@
 /*! Administrador del sitio · Diseño 3G — REDISEÑO 2 (fijo) — admin-3g.css
-   La vista del panel /admin y de la entrada sobre el paquete Diseño 3G v2.0.0 (diseno-3g.css, con la letra Archivo en
+   La vista del panel /admin y de la entrada sobre el paquete Diseño 3G v2.1.0 (diseno-3g.css, con la letra Archivo en
    diseno-3g/fuentes/). v2 (3-dic-2026): acción en Rojo 3G, foco e información en Azul 3G, botones de esquina 10 px.
    Todo vive bajo html[data-diseno="3g"] (desde el rediseño 2 el atributo va fijo; sin él, el panel de siempre).
    Solo tokens --g3-* (claro y oscuro salen solos). Nada de texto por debajo de 12 px.
