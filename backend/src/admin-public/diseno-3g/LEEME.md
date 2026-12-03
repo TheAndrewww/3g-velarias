@@ -1,14 +1,29 @@
 # Diseño 3G en el Administrador del sitio
 
-Esta carpeta trae el paquete **Diseño 3G v1.1.0** copiado (vendorizado) desde `Plataforma-3G/diseno-3g/` el 12-oct-2026, más los ajustes propios del panel `/admin`.
+Esta carpeta trae el paquete **Diseño 3G v2.0.0** copiado (vendorizado) desde `Plataforma-3G/diseno-3g/` el 3-dic-2026, más los ajustes propios del panel `/admin`.
 
 | Archivo | Origen | Nota |
 |---|---|---|
-| `diseno-3g.css` | paquete v1.1.0 + marca de **v1.2.0 (marca original) 7-nov-2026** (sha256 26426b801fc4db13…) | Tokens `--g3-*` y componentes `.g3-*`, todo bajo `html[data-diseno="3g"]`. |
-| `diseno-3g.js` | paquete v1.1.0, sin cambios (sha256 27b767ac4806205c…) | Interruptor, selector de apps, avisos, confirmar, íconos. |
-| `sistemas.json` | paquete v1.1.0, sin cambios (sha256 f4bac54ef921c330…) | Mismos datos que `G3.sistemas` (solo referencia). |
+| `diseno-3g.css` | paquete **v2.0.0**, sin cambios (sha256 641dda8ab8d73177…) | Tokens `--g3-*` y componentes `.g3-*`, todo bajo `html[data-diseno="3g"]`. Declara la letra Archivo con `@font-face` (url relativa `fuentes/…`). |
+| `diseno-3g.js` | paquete **v2.0.0**, sin cambios (sha256 16464e386dae39ae…) | Interruptor, selector de apps, avisos, confirmar, íconos. Ya no pide letras a Google. |
+| `sistemas.json` | paquete, sin cambios desde v1.1.0 (sha256 f4bac54ef921c330…) | Mismos datos que `G3.sistemas` (solo referencia). |
+| `fuentes/` | paquete **v2.0.0**, sin cambios | Archivo (latin y latin-ext, woff2) y su licencia `OFL.txt`. Se sirve sin sesión en `/admin/diseno-3g/fuentes/`, igual que el CSS. |
 | `admin-3g.css` | propio del administrador | Rediseño 2: lista en tabla o galería, estados de la ficha, ficha en cajón ancho, fotos, subida y entrada. Todo bajo el atributo. |
 | `admin-3g.js` | propio del administrador | Lo usa `app.js` mientras el atributo esté puesto (`G3_ON`). No hace peticiones propias. |
+
+## Diseño 3G v2.0.0 (3-dic-2026): alineado al libro de marca
+
+- **Paquete:** `diseno-3g.css` y `diseno-3g.js` v2.0.0 más la carpeta `fuentes/`. La acción pasa a **Rojo 3G `#BE202E`**
+  (oscuro `#F2606E`), los errores a óxido `#B4380E`, el foco y la información a **Azul 3G `#0E4E92`**; neutros de la marca
+  (fondo `#EEF1F1`, superficie `#FAFCFC`, tinta `#0E1414`); botones de esquina 10 px; cuadro del isologo en `#0E1414`.
+  Mismas clases y misma API: `app.js` y `admin-3g.js` no cambian.
+- **Letra:** Archivo alojada aquí mismo. `index.html` y `login.html` ya no piden Outfit a Google Fonts; el estilo de
+  respaldo (sin paquete) dice `'Archivo', Arial…`.
+- **Ajustes propios:** botón «Entrar» y botón «Entrar con tu cuenta 3G» con la esquina de v2 (`--g3-r-boton`); el aviso
+  informativo de Cuenta 3G en azul de información (`--g3-info`), ya no en el color de acción. El resto de `admin-3g.css` ya
+  era solo tokens.
+- **Icono de pestaña:** `icono-oscuro.svg` de `marca/` v2 (cuadro `#0E1414`).
+- **No cambia:** el respaldo viejo (Tailwind por CDN y `#C41E3A`) sigue igual, solo se ve si el paquete no carga.
 
 ## Rediseño 2 (nov-2026): diseño FIJO
 
@@ -29,7 +44,7 @@ Esta carpeta trae el paquete **Diseño 3G v1.1.0** copiado (vendorizado) desde `
 
 Antes del rediseño 2 se encendía con `/admin?diseno=3g` o el interruptor «Diseño 3G»; apagado se veía el panel de siempre.
 
-Para actualizar el paquete: copia de nuevo los tres archivos del paquete y revisa la primera línea (versión).
+Para actualizar el paquete: copia de nuevo los tres archivos del paquete y la carpeta `fuentes/`, y revisa la primera línea (versión).
 
 ## Marca: v1.2.0 (marca original) 7-nov-2026
 
