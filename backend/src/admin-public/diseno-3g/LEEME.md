@@ -1,15 +1,32 @@
 # Diseño 3G en el Administrador del sitio
 
-Esta carpeta trae el paquete **Diseño 3G v2.0.0** copiado (vendorizado) desde `Plataforma-3G/diseno-3g/` el 3-dic-2026, más los ajustes propios del panel `/admin`.
+Esta carpeta trae el paquete **Diseño 3G v2.1.0** copiado (vendorizado) desde `Plataforma-3G/diseno-3g/` el 3-dic-2026, más los ajustes propios del panel `/admin`.
 
 | Archivo | Origen | Nota |
 |---|---|---|
-| `diseno-3g.css` | paquete **v2.0.0**, sin cambios (sha256 641dda8ab8d73177…) | Tokens `--g3-*` y componentes `.g3-*`, todo bajo `html[data-diseno="3g"]`. Declara la letra Archivo con `@font-face` (url relativa `fuentes/…`). |
-| `diseno-3g.js` | paquete **v2.0.0**, sin cambios (sha256 16464e386dae39ae…) | Interruptor, selector de apps, avisos, confirmar, íconos. Ya no pide letras a Google. |
-| `sistemas.json` | paquete, sin cambios desde v1.1.0 (sha256 f4bac54ef921c330…) | Mismos datos que `G3.sistemas` (solo referencia). |
-| `fuentes/` | paquete **v2.0.0**, sin cambios | Archivo (latin y latin-ext, woff2) y su licencia `OFL.txt`. Se sirve sin sesión en `/admin/diseno-3g/fuentes/`, igual que el CSS. |
+| `diseno-3g.css` | paquete **v2.1.0**, sin cambios (sha256 f8f0712fd6ca4413…) | Tokens `--g3-*` y componentes `.g3-*`, todo bajo `html[data-diseno="3g"]`. Declara la letra Archivo con `@font-face` (url relativa `fuentes/…`). |
+| `diseno-3g.js` | paquete **v2.1.0**, sin cambios (sha256 2477818406aaa1ab…) | Interruptor, selector de apps (con los mosaicos de las apps y las 10 direcciones oficiales), avisos, confirmar, íconos. Ya no pide letras a Google. |
+| `sistemas.json` | paquete **v2.1.0**, sin cambios (sha256 96a419ddff6efc3f…) | Mismos datos que `G3.sistemas` (solo referencia). |
+| `fuentes/` | paquete, sin cambios desde v2.0.0 | Archivo (latin y latin-ext, woff2) y su licencia `OFL.txt`. Se sirve sin sesión en `/admin/diseno-3g/fuentes/`, igual que el CSS. |
 | `admin-3g.css` | propio del administrador | Rediseño 2: lista en tabla o galería, estados de la ficha, ficha en cajón ancho, fotos, subida y entrada. Todo bajo el atributo. |
 | `admin-3g.js` | propio del administrador | Lo usa `app.js` mientras el atributo esté puesto (`G3_ON`). No hace peticiones propias. |
+
+## Diseño 3G v2.1.0 (3-dic-2026): el selector lleva a todas las apps
+
+- **Paquete:** `diseno-3g.js`, `diseno-3g.css` (solo cambió su primera línea) y `sistemas.json` de v2.1.0. `fuentes/` no
+  cambia. Huellas completas (sha256): js `2477818406aaa1ab84578c41afa87d6fc6351484600f1780095e4c688825b881`, css
+  `f8f0712fd6ca441364e81fd0c2544c061c59944a8fda038408418d2e710d8115`, json
+  `96a419ddff6efc3fc216a05d66249105013ed9c98f48b99c3d32b25a5bb7c082`.
+- **Selector de 9 puntos:** las 10 apps traen su dirección oficial fija en `3gvelarias.com` (autorizado por el dueño,
+  también en este repo público) y todas son enlace: ya no sale «Pronto» ni «Ábrela desde Inicio 3G». Entran Sofía y
+  «Tu cuenta» (Cuentas 3G). Cada app se ve con su mosaico (familia del isologo) en vez de los cuadros de colores.
+- **Sin `G3.configurar`:** `admin-3g.js` ya no pone `location.origin + '/admin'` como dirección propia. El paquete trae
+  `https://admin.3gvelarias.com/admin`; desde otro dominio (el de Railway), «Estás aquí» lleva al oficial y no al de paso.
+- **Íconos de la app:** pestaña y «Agregar a inicio» del iPhone con el ícono «admin-sitio» del kit de íconos
+  (`Plataforma-3G/iconos-apps/final/admin-sitio/`, copiado entero en `../iconos/`, se sirve en `/admin/iconos/`). Se quitó
+  `icono-oscuro.svg` (nadie más lo usaba). El sitio público (`frontend/`) no cambia.
+- **Revisar la copia:** `node Plataforma-3G/diseno-3g/herramientas/verificar-sistemas.mjs backend/src/admin-public/diseno-3g`
+  (corre el JS y lo compara con `sistemas.json`; sale con código 1 si algo falla).
 
 ## Diseño 3G v2.0.0 (3-dic-2026): alineado al libro de marca
 
@@ -22,7 +39,7 @@ Esta carpeta trae el paquete **Diseño 3G v2.0.0** copiado (vendorizado) desde `
 - **Ajustes propios:** botón «Entrar» y botón «Entrar con tu cuenta 3G» con la esquina de v2 (`--g3-r-boton`); el aviso
   informativo de Cuenta 3G en azul de información (`--g3-info`), ya no en el color de acción. El resto de `admin-3g.css` ya
   era solo tokens.
-- **Icono de pestaña:** `icono-oscuro.svg` de `marca/` v2 (cuadro `#0E1414`).
+- **Icono de pestaña:** `icono-oscuro.svg` de `marca/` v2 (cuadro `#0E1414`). Desde v2.1.0, el del kit de íconos (arriba).
 - **No cambia:** el respaldo viejo (Tailwind por CDN y `#C41E3A`) sigue igual, solo se ve si el paquete no carga.
 
 ## Rediseño 2 (nov-2026): diseño FIJO
@@ -52,13 +69,14 @@ Para actualizar el paquete: copia de nuevo los tres archivos del paquete y la ca
   original** de 3G (letras blancas y el cuadro rojo #BE202E) incrustado sobre un cuadro oscuro #111614, con el texto «3G» del
   HTML solo para lectores de pantalla; y el token claro `--g3-rojo-3g` pasa de #c4122f a **#be202e** (el oscuro #d9203d no
   cambia). El riel y la barra de celular del panel ya usaban `.g3-logo-marca`.
-- Icono de pestaña de `index.html` y `login.html`: `/admin/icono-oscuro.svg` (de `Plataforma-3G/diseno-3g/marca/`). Antes el
+- Icono de pestaña de `index.html` y `login.html`: `/admin/icono-oscuro.svg` (de `Plataforma-3G/diseno-3g/marca/`; quitado en v2.1.0). Antes el
   panel usaba un emoji y la entrada no tenía. El logotipo de la entrada (`assets/residencial/logo.svg`) no cambió.
 
 ## Diseño 3G v1.1.0 (12-oct-2026): qué cambió para este sistema
 
-- **Direcciones:** el paquete ya no trae las direcciones internas (Operación, Entregas, Finanzas, Administrador del sitio):
-  `url: null, sensible: true`. Sin dirección, el selector de apps dice «Ábrela desde Inicio 3G» y no es enlace.
+- **Direcciones (ya no aplica desde v2.1.0, que trae las 10 oficiales):** el paquete ya no trae las direcciones internas
+  (Operación, Entregas, Finanzas, Administrador del sitio): `url: null, sensible: true`. Sin dirección, el selector de
+  apps dice «Ábrela desde Inicio 3G» y no es enlace.
   Se completan con `G3.configurar({ urls })` **solo desde un archivo servido con sesión** (DESIGN.md §14 del paquete).
   Nunca pongas direcciones internas en esta carpeta.
 - **Fragmento de `<head>`:** ahora `<style>` + `<script>` (copiado igual en las páginas de este sistema): oculta `.g3-si`

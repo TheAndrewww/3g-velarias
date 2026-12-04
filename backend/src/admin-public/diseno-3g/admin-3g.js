@@ -39,11 +39,9 @@
       var contenido = document.getElementById('admin-contenido');
       if (principal && contenido) { principal.appendChild(contenido); montado = true; }
     } catch (e) { montado = false; }
-    // Dirección propia para el selector de apps: sale de la página, no se escribe en ningún archivo.
-    // Las de los demás sistemas NO se configuran aquí: esta carpeta se sirve sin sesión (salen «Ábrela desde Inicio 3G»).
-    if (montado && typeof G3.configurar === 'function') {
-      try { G3.configurar({ urls: { 'admin-sitio': location.origin + '/admin' } }); } catch (e) { /* el selector sigue sin enlace propio */ }
-    }
+    // Selector de apps: desde Diseño 3G v2.1.0 las 10 direcciones oficiales vienen fijas en el paquete (la de este panel es
+    // https://admin.3gvelarias.com/admin). Ya no se llama a G3.configurar: con location.origin, desde el dominio de Railway
+    // «Estás aquí» llevaba a ese dominio de paso en lugar del oficial.
   }
   try { var v = localStorage.getItem(CLAVE_VISTA); if (v === 'lista' || v === 'galeria') vista = v; } catch (e) { /* sin memoria: Lista */ }
 

@@ -10,6 +10,7 @@
  * y cada entrada queda en el registro; al quitar la variable, esas sesiones también dejan de valer.
  *
  *   GET  /admin/entrar/cuentas3g   cookie temporal sellada (10 min) con state, nonce y verificador → Cuentas 3G
+ *                                  (desde otro host, p. ej. el de Railway, primero manda al host de CUENTAS3G_REGRESO)
  *   GET  /admin/entrar/regreso     canjea el código, valida la ficha y crea la cookie de siempre `auth_token`
  *                                  (24 h) con { sub, ver, en, via: 'cuentas3g' }; solo entra el nivel «admin»
  *   POST /api/cuentas3g/aviso      aviso de baja de Cuentas 3G (OpenID Back-Channel Logout): corta al instante
@@ -130,7 +131,19 @@ function crearCuentas3G(o) {
     router.get(['/admin/login', '/admin/login.html'], soloActivo, entrada);
 
     // ---------------------------------------------------------------- ida
+    // La ida empieza siempre en el host de CUENTAS3G_REGRESO: la cookie temporal (__Host-sitio_c3g_ida) es del host donde
+    // se crea, y si la ida empezara en otro (p. ej. el dominio de Railway) el regreso no la vería y diría «vencida».
+    // Desde otro host se manda al mismo camino en el del regreso, una sola vez: la marca ?de-otro-host=1 evita dar vueltas
+    // si el host no llegara a coincidir (entonces sigue como antes). req.hostname: en producción server.js confía en el proxy.
+    const hostDelRegreso = activo ? new URL(config.cliente.regreso).hostname : null;
     router.get('/admin/entrar/cuentas3g', soloActivo, async (req, res, next) => {
+        if (String(req.hostname || '').toLowerCase() !== hostDelRegreso) {
+            if (req.query['de-otro-host'] === undefined) {
+                res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+                return res.redirect(302, `${new URL(config.cliente.regreso).origin}/admin/entrar/cuentas3g?de-otro-host=1`);
+            }
+            anotar({ evento: 'ida', resultado: 'otro-host', mensaje: 'El host no coincide con CUENTAS3G_REGRESO ni después de mandarlo ahí: sigue la ida en este host' });
+        }
         try {
             const { url, temporal } = await cliente.iniciar({ despues: '/admin' });
             res.cookie(nombreIda, await c3g.sellar(temporal, llaveIda, IDA_S, ahora()), { ...opcionesIda, maxAge: IDA_S * 1000 });
