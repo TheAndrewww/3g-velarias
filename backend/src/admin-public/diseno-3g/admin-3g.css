@@ -1,6 +1,6 @@
 /*! Administrador del sitio · Diseño 3G — REDISEÑO 2 (fijo) — admin-3g.css
-   La vista del panel /admin y de la entrada sobre el paquete Diseño 3G v2.1.0 (diseno-3g.css, con la letra Archivo en
-   diseno-3g/fuentes/). v2 (3-dic-2026): acción en Rojo 3G, foco e información en Azul 3G, botones de esquina 10 px.
+   13-dic-2026: CSS v2.2.0 (logo completo); JS y datos v2.1.0. Letra Archivo en diseno-3g/fuentes/.
+   v2 (3-dic-2026): acción en Rojo 3G, foco e información en Azul 3G, botones de esquina 10 px.
    Todo vive bajo html[data-diseno="3g"] (desde el rediseño 2 el atributo va fijo; sin él, el panel de siempre).
    Solo tokens --g3-* (claro y oscuro salen solos). Nada de texto por debajo de 12 px.
 
@@ -45,11 +45,9 @@
 }
 
 /* ---------- Armazón común (riel, barra superior, barra inferior) ---------- */
-[data-diseno="3g"] .r2a-riel-cab { display: flex; align-items: center; gap: 8px; min-width: 0; }
-[data-diseno="3g"] .r2a-riel-cab .g3-logo { flex: 1 1 auto; }
-[data-diseno="3g"] .r2a-logo-texto { display: grid; min-width: 0; }
-[data-diseno="3g"] .r2a-logo-texto > span { font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
-[data-diseno="3g"] .r2a-logo-texto small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 13-dic-2026: da espacio al logo completo y permite que el botón de cerrar pase a otro renglón. */
+[data-diseno="3g"] .r2a-riel-cab { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; min-width: 0; }
+[data-diseno="3g"] .r2a-riel-cab > .g3-logo { flex: 1 1 184px; }
 [data-diseno="3g"] .r2a-riel-lista { display: grid; gap: 2px; }
 [data-diseno="3g"] .r2a-riel .g3-riel-item > :is(svg, .g3-icono) { width: 20px; height: 20px; flex: none; }
 [data-diseno="3g"] .r2a-riel .g3-riel-pie span { padding: 0 12px; }
@@ -403,10 +401,13 @@
   background: var(--g3-vidrio-fuerte); -webkit-backdrop-filter: var(--g3-desenfoque); backdrop-filter: var(--g3-desenfoque);
   border: 1px solid var(--g3-vidrio-borde); box-shadow: var(--g3-sombra-3); color: var(--g3-tinta);
 }
-[data-diseno="3g"] .g3a-login .g3a-login-logo { height: 56px; }
-[data-diseno="3g"][data-g3-tema="oscuro"] .g3a-login .g3a-login-logo { content: url("/admin/assets/Logo-sin-salmo.svg"); }
+/* 13-dic-2026: el logo recortado ocupa 260 px cuando hay espacio y usa la variante blanca en oscuro. */
+[data-diseno="3g"] .g3a-login .g3a-login-logo {
+  width: 260px; max-width: 100%; min-width: 160px; height: auto;
+}
+[data-diseno="3g"][data-g3-tema="oscuro"] .g3a-login .g3a-login-logo { content: url("marca/logotipo-horizontal-blanco-recortado.svg"); }
 @media (prefers-color-scheme: dark) {
-  [data-diseno="3g"][data-g3-tema="auto"] .g3a-login .g3a-login-logo { content: url("/admin/assets/Logo-sin-salmo.svg"); }
+  [data-diseno="3g"][data-g3-tema="auto"] .g3a-login .g3a-login-logo { content: url("marca/logotipo-horizontal-blanco-recortado.svg"); }
 }
 [data-diseno="3g"] .g3a-login h1 { font: 600 1.75rem/1.2 var(--g3-f-titulo); color: var(--g3-tinta); margin-bottom: 4px; }
 [data-diseno="3g"] .g3a-login .g3a-login-sub { color: var(--g3-tinta-2); font-size: var(--g3-t-base); }

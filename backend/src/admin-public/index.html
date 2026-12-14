@@ -169,7 +169,7 @@
     <link rel="icon" href="/admin/iconos/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/admin/iconos/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Administrador del sitio">
-    <!-- Diseño 3G v2.1.0 (paquete vendorizado en /admin/diseno-3g, letra Archivo en /admin/diseno-3g/fuentes/) + ajustes del administrador. Todo bajo html[data-diseno="3g"]. -->
+    <!-- 13-dic-2026: Diseño 3G, CSS v2.2.0 (logo completo); JS y datos v2.1.0. -->
     <link rel="stylesheet" href="/admin/diseno-3g/diseno-3g.css">
     <link rel="stylesheet" href="/admin/diseno-3g/admin-3g.css">
 </head>
@@ -214,9 +214,10 @@
     <div class="g3-si g3-marco r2a-marco" id="g3-marco">
         <nav class="g3-riel r2a-riel" id="g3-riel" aria-label="Menú del administrador del sitio">
             <div class="r2a-riel-cab">
-                <a class="g3-logo" href="/admin" aria-label="Administrador del sitio 3G: inicio">
-                    <span class="g3-logo-marca" aria-hidden="true">3G</span>
-                    <span class="r2a-logo-texto"><span>Administrador del sitio</span><small>www.3gvelarias.com</small></span>
+                <!-- 13-dic-2026: el riel y el cajón comparten la marca completa y el enlace de inicio. -->
+                <a class="g3-logo g3-logo--completo" href="/admin" aria-label="Administrador del sitio 3G: inicio">
+                    <span class="g3-logo-completo" role="img" aria-label="3G Arquitectura Textil"></span>
+                    <span class="g3-logo-sistema">Administrador del sitio<small>www.3gvelarias.com</small></span>
                 </a>
                 <button class="g3-btn-icono r2a-solo-movil" type="button" data-g3-cierra aria-label="Cerrar el menú" title="Cerrar el menú"><i data-g3-icono="cerrar"></i></button>
             </div>
