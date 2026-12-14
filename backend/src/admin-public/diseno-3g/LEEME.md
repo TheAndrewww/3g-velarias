@@ -1,15 +1,23 @@
 # Diseño 3G en el Administrador del sitio
 
-Esta carpeta trae el paquete **Diseño 3G v2.1.0** copiado (vendorizado) desde `Plataforma-3G/diseno-3g/` el 3-dic-2026, más los ajustes propios del panel `/admin`.
+Esta carpeta trae **CSS v2.2.1 (placa del logo completo)** y **JS y datos v2.1.0** de `Plataforma-3G/diseno-3g/`, más los ajustes propios del panel `/admin`. La hoja del paquete se actualizó el 13-dic-2026.
 
 | Archivo | Origen | Nota |
 |---|---|---|
-| `diseno-3g.css` | paquete **v2.1.0**, sin cambios (sha256 f8f0712fd6ca4413…) | Tokens `--g3-*` y componentes `.g3-*`, todo bajo `html[data-diseno="3g"]`. Declara la letra Archivo con `@font-face` (url relativa `fuentes/…`). |
+| `diseno-3g.css` | paquete **v2.2.1**, copia fiel (sha256 773fc3f9ad60d59a…) | Tokens `--g3-*` y componentes `.g3-*`, incluida la placa del logo completo. Declara la letra Archivo con `@font-face` (url relativa `fuentes/…`). |
 | `diseno-3g.js` | paquete **v2.1.0**, sin cambios (sha256 2477818406aaa1ab…) | Interruptor, selector de apps (con los mosaicos de las apps y las 10 direcciones oficiales), avisos, confirmar, íconos. Ya no pide letras a Google. |
 | `sistemas.json` | paquete **v2.1.0**, sin cambios (sha256 96a419ddff6efc3f…) | Mismos datos que `G3.sistemas` (solo referencia). |
 | `fuentes/` | paquete, sin cambios desde v2.0.0 | Archivo (latin y latin-ext, woff2) y su licencia `OFL.txt`. Se sirve sin sesión en `/admin/diseno-3g/fuentes/`, igual que el CSS. |
+| `marca/logotipo-horizontal-recortado.svg` | paquete **v2.2.0** (sha256 `2f8a8237610412a5aa0951a857c6067ff62d089d72214182d7840f35b7261924`) | Variante con tinta oscura, recortada al borde del dibujo. |
+| `marca/logotipo-horizontal-blanco-recortado.svg` | paquete **v2.2.0** (sha256 `f8344ded23b39d7357476b807a8e8d452bfa8b14a45f68bb5a2743627b6c5974`) | Variante con tinta blanca que usa la placa de la entrada en ambos temas. |
 | `admin-3g.css` | propio del administrador | Rediseño 2: lista en tabla o galería, estados de la ficha, ficha en cajón ancho, fotos, subida y entrada. Todo bajo el atributo. |
 | `admin-3g.js` | propio del administrador | Lo usa `app.js` mientras el atributo esté puesto (`G3_ON`). No hace peticiones propias. |
+
+## Logo completo (13-dic-2026)
+
+- El riel y el cajón del celular muestran el logo blanco sobre la placa Gris profundo, con el nombre del sistema debajo y la marca alineada con los íconos.
+- La entrada muestra el logo blanco recortado de hasta 260 px sobre la placa compacta en ambos temas. La barra superior del celular conserva el isologo por el espacio disponible.
+- La huella SHA-256 de `diseno-3g.css` es `773fc3f9ad60d59a09972d617ff187fb3992a869aa018103b0a6794cd23a208d`. El JS y el catálogo conservan las huellas de v2.1.0.
 
 ## Diseño 3G v2.1.0 (3-dic-2026): el selector lleva a todas las apps
 
