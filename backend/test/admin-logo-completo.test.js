@@ -11,6 +11,8 @@ const carpeta = path.join(__dirname, '..', 'src', 'admin-public');
 const panel = readFileSync(path.join(carpeta, 'index.html'), 'utf8');
 const entrada = readFileSync(path.join(carpeta, 'login.html'), 'utf8');
 const estilos = readFileSync(path.join(carpeta, 'diseno-3g', 'admin-3g.css'), 'utf8');
+// 13-dic-2026: la hoja oficial define el fondo de las placas y la tinta del riel.
+const hoja = readFileSync(path.join(carpeta, 'diseno-3g', 'diseno-3g.css'), 'utf8');
 
 // 13-dic-2026: el cajón usa el mismo riel y el foco sigue llegando al enlace de inicio.
 test('el enlace del riel y del cajón muestra la marca completa y el nombre del sistema', () => {
@@ -37,20 +39,30 @@ test('la marca completa está a la vista desde que se carga el administrador', (
     }
 });
 
-// 13-dic-2026: comprueba el recorte y las variantes que usa la imagen de la entrada.
-test('la entrada muestra el logo recortado de 260 px y usa la variante blanca en oscuro', () => {
-    assert.match(entrada, /<img src="\/admin\/diseno-3g\/marca\/logotipo-horizontal-recortado\.svg" alt="3G Arquitectura Textil"[^>]*class="g3a-login-logo"/);
+// 13-dic-2026: la entrada necesita el mismo SVG blanco en cualquier tema.
+test('la entrada muestra el logo blanco recortado de hasta 260 px en la placa compacta', () => {
+    assert.match(entrada, /<span class="g3-logo-placa">\s*<img src="\/admin\/diseno-3g\/marca\/logotipo-horizontal-blanco-recortado\.svg" alt="3G Arquitectura Textil"[^>]*class="g3a-login-logo"[^>]*>\s*<\/span>/);
     assert.match(estilos, /\[data-diseno="3g"\] \.g3a-login \.g3a-login-logo \{\s*width: 260px;[^}]*min-width: 160px;/);
-    assert.match(estilos, /\[data-g3-tema="oscuro"\] \.g3a-login \.g3a-login-logo \{\s*content: url\("marca\/logotipo-horizontal-blanco-recortado\.svg"\)/);
-    assert.match(estilos, /@media \(prefers-color-scheme: dark\) \{\s*\[data-diseno="3g"\]\[data-g3-tema="auto"\] \.g3a-login \.g3a-login-logo \{\s*content: url\("marca\/logotipo-horizontal-blanco-recortado\.svg"\)/);
+    assert.doesNotMatch(estilos, /\.g3a-login-logo\s*\{[^}]*\bcontent\s*:/);
     for (const archivo of ['logotipo-horizontal-recortado.svg', 'logotipo-horizontal-blanco-recortado.svg']) {
         const logo = readFileSync(path.join(carpeta, 'diseno-3g', 'marca', archivo), 'utf8');
         assert.match(logo, /<svg\b[^>]*viewBox="57\.6 57\.6 976\.4 344\.8"/);
+        if (archivo === 'logotipo-horizontal-blanco-recortado.svg') {
+            assert.match(logo, /fill="#FFFFFF"/);
+            assert.match(logo, /fill="#BE202E"/);
+        }
     }
 });
 
-// 13-dic-2026: la huella evita que una copia incompleta deje el riel sin logo.
-test('la hoja del paquete es la copia oficial de Diseño 3G v2.2.0', () => {
-    const hoja = readFileSync(path.join(carpeta, 'diseno-3g', 'diseno-3g.css'), 'utf8');
-    assert.equal(createHash('sha256').update(hoja).digest('hex'), '431b4aacf0379e4fa538c51e82736fa27b3861117e3c2315ebd0895a9c4d63fc');
+// 13-dic-2026: fija el contraste del logo frente al fondo del riel, del cajón y de la entrada.
+test('el riel, el cajón y la entrada usan placas Gris profundo con tinta blanca', () => {
+    assert.match(hoja, /\[data-diseno="3g"\] \.g3-logo\.g3-logo--completo\s*\{[^}]*background: var\(--g3-logo-placa, #0E1414\);/);
+    assert.match(hoja, /\.g3-logo--completo \.g3-logo-completo,\s*\[data-diseno="3g"\] \.g3-logo-placa \.g3-logo-completo\s*\{\s*color: #FAFCFC;/);
+    assert.match(hoja, /\[data-diseno="3g"\] \.g3-logo-placa\s*\{[^}]*background: var\(--g3-logo-placa, #0E1414\);/);
+    assert.match(estilos, /\.r2a-riel-cab > \.g3-logo\.g3-logo--completo\s*\{[^}]*margin-inline: 0;/);
+});
+
+// 13-dic-2026: la huella comprueba que la placa viene del paquete oficial.
+test('la hoja del paquete es la copia oficial de Diseño 3G v2.2.1', () => {
+    assert.equal(createHash('sha256').update(hoja).digest('hex'), '773fc3f9ad60d59a09972d617ff187fb3992a869aa018103b0a6794cd23a208d');
 });

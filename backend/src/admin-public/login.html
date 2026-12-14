@@ -90,7 +90,7 @@
             75% { transform: translateX(10px); }
         }
     </style>
-    <!-- 13-dic-2026: Diseño 3G, CSS v2.2.0 (logo completo); JS y datos v2.1.0. -->
+    <!-- 13-dic-2026: Diseño 3G, CSS v2.2.1 (placa del logo completo). JS y datos v2.1.0. -->
     <link rel="stylesheet" href="/admin/diseno-3g/diseno-3g.css">
     <link rel="stylesheet" href="/admin/diseno-3g/admin-3g.css">
     <!-- Cuenta 3G (WEB-03): botón «Entrar con tu cuenta 3G» (también con el diseño de siempre, plan §3.5). Todo bajo [data-c3g-modo]. -->
@@ -140,10 +140,12 @@
 <body class="min-h-screen flex items-center justify-center p-4 g3a-login">
 
     <div class="login-card max-w-md w-full rounded-2xl shadow-2xl p-8 md:p-10">
-        <!-- 13-dic-2026: el recorte quita el margen del dibujo para alinear la marca. -->
+        <!-- 13-dic-2026: la placa oscura separa el logo blanco del título en ambos temas. -->
         <div class="text-center mb-8 logo-animation">
             <div class="flex items-center justify-center mx-auto mb-4">
-                <img src="/admin/diseno-3g/marca/logotipo-horizontal-recortado.svg" alt="3G Arquitectura Textil" width="260" height="92" class="g3a-login-logo">
+                <span class="g3-logo-placa">
+                    <img src="/admin/diseno-3g/marca/logotipo-horizontal-blanco-recortado.svg" alt="3G Arquitectura Textil" width="260" height="92" class="g3a-login-logo">
+                </span>
             </div>
             <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2"><span class="g3-no">Pagina web 3G</span><span class="g3-si">Administrador del sitio</span></h1>
             <p class="text-gray-500 text-sm g3a-login-sub"><span class="g3-no">Panel de Administración</span><span class="g3-si">Portafolio de www.3gvelarias.com</span></p>
