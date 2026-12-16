@@ -15,7 +15,7 @@ const estilos = readFileSync(path.join(carpeta, 'diseno-3g', 'admin-3g.css'), 'u
 const hoja = readFileSync(path.join(carpeta, 'diseno-3g', 'diseno-3g.css'), 'utf8');
 
 // 13-dic-2026: el cajón usa el mismo riel y el foco sigue llegando al enlace de inicio.
-test('el enlace del riel y del cajón muestra la marca completa y el nombre del sistema', () => {
+test('el enlace del riel y del cajón muestra la marca completa sin subtítulo', () => {
     const riel = panel.match(/<nav\b[^>]*id="g3-riel"[^>]*>[\s\S]*?<\/nav>/)?.[0];
     assert.ok(riel);
     const enlaces = riel.match(/<a\b[^>]*href="\/admin"[^>]*>[\s\S]*?<\/a>/g);
@@ -25,7 +25,7 @@ test('el enlace del riel y del cajón muestra la marca completa y el nombre del 
     assert.match(enlace, /aria-label="Administrador del sitio 3G: inicio"/);
     assert.match(enlace, /<a class="g3-logo g3-logo--completo"/);
     assert.match(enlace, /class="g3-logo-completo" role="img" aria-label="3G Arquitectura Textil"/);
-    assert.match(enlace, /class="g3-logo-sistema">Administrador del sitio<small>www\.3gvelarias\.com<\/small>/);
+    assert.doesNotMatch(enlace, /g3-logo-sistema/);
     assert.doesNotMatch(enlace, /g3-logo-marca|\bhidden\b/);
     assert.match(panel, /data-g3-abre="#g3-riel" aria-controls="g3-riel"/);
     assert.match(panel, /class="g3-logo g3-logo--movil"[^>]*><span class="g3-logo-marca" aria-hidden="true">3G<\/span><\/a>/);
