@@ -16,6 +16,13 @@
     <link rel="icon" href="/admin/iconos/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/admin/iconos/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Administrador del sitio">
+    <script>
+        // El navegador conserva el fragmento al redirigir desde /admin. Solo se guarda un folio de obra.
+        if (/^#obra\/(residential|industrial)\/[1-9]\d{0,9}$/.test(location.hash)) {
+            try { sessionStorage.setItem('obra-direccion', JSON.stringify({ folio: location.hash, ts: Date.now() })); }
+            catch { /* El inicio de sesión no depende del almacenamiento. */ }
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {

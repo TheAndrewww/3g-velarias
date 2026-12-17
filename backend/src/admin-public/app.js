@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Diseño 3G: si la vista nueva fallara al armarse, el arranque de siempre sigue (lista, fotos, filtros, mapa, salir).
     if (G3_ON) { try { G3A.iniciar(); } catch (err) { console.error('Diseño 3G: no se pudo armar la vista nueva', err); } }
     await loadConfig();
-    fetchProjects();
+    fetchProjects(true);
     setupImageHandlers();
     setupSearchAndFilters();
     initMap();
@@ -122,7 +122,31 @@ function handleAuthError(error) {
     }
 }
 
-async function fetchProjects() {
+// Enlaces del menú de Dirección. No se aceptan destinos externos ni se guarda la ficha.
+function abrirObraDeDireccion() {
+    let folio = location.hash;
+    try {
+        const previo = sessionStorage.getItem('obra-direccion');
+        sessionStorage.removeItem('obra-direccion');
+        const pedido = JSON.parse(previo);
+        if (!folio && pedido && Date.now() - pedido.ts < 600000) folio = pedido.folio;
+    } catch { /* El enlace directo también funciona sin sessionStorage. */ }
+    const partes = /^#obra\/(residential|industrial)\/([1-9]\d{0,9})$/.exec(folio);
+    if (!partes) return;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    const tipo = partes[1];
+    const id = Number(partes[2]);
+    if (!projects[tipo + 'Projects'].some((p) => p.id === id)) {
+        const mensaje = 'Esta obra ya no figura en el catálogo. Actualiza los pendientes de Dirección.';
+        if (G3_ON) G3A.aviso(mensaje, 'info');
+        else alert(mensaje);
+        return;
+    }
+    if (currentTab !== tipo) window.switchTab(tipo);
+    window.editProject(id);
+}
+
+async function fetchProjects(inicio = false) {
     try {
         const res = await fetch('/api/projects', {
             credentials: 'include'
@@ -137,6 +161,7 @@ async function fetchProjects() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         projects = await res.json();
         renderProjects();
+        if (inicio) abrirObraDeDireccion();
     } catch (err) {
         console.error('Error fetching projects:', err);
         if (G3_ON) { G3A.errorCarga(); return; }
