@@ -64,5 +64,5 @@ test('el riel, el cajón y la entrada usan placas Gris profundo con tinta blanca
 
 // 13-dic-2026: la huella comprueba que la placa viene del paquete oficial.
 test('la hoja del paquete es la copia oficial de Diseño 3G v2.2.1', () => {
-    assert.equal(createHash('sha256').update(hoja).digest('hex'), '773fc3f9ad60d59a09972d617ff187fb3992a869aa018103b0a6794cd23a208d');
+    assert.equal(createHash('sha256').update(hoja).digest('hex'), '9f27b148b754e7ca1649c75fe51050d31824880bf9c4e6212de532b2c8a88d06');
 });

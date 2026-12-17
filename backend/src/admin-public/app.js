@@ -538,7 +538,7 @@ function renderProjects() {
             globeToggleHtml = `
                 <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between" onclick="event.stopPropagation()">
                     <span class="text-xs text-gray-500 font-medium flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5" stroke="currentColor" stroke-width="2.3"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5" stroke="currentColor" stroke-width="2.3"/></svg>
                         Globo 3D
                     </span>
                     <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
@@ -560,7 +560,7 @@ function renderProjects() {
                 <div>
                     <h3 class="font-bold text-lg text-gray-800 mb-1 leading-tight">${project.title}</h3>
                     <p class="text-sm text-gray-500 mb-4 flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" stroke="var(--g3-icono-detalle,var(--g3-primario,#be202e))" stroke-width="2.3" fill="var(--g3-icono-detalle,var(--g3-primario,#be202e))"/></svg>
                         ${project.location}
                     </p>
                 </div>
@@ -724,12 +724,10 @@ function renderGallery() {
             <img src="${src}" class="w-full h-full object-cover">
             ${index === 0 ? '<div class="absolute top-1 left-1 bg-red-600 text-white text-xs px-2 py-0.5 rounded font-semibold z-10">Principal</div>' : ''}
             <button type="button" onclick="event.stopPropagation(); removeImage(${index})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 shadow-md hover:bg-red-700 transition opacity-80 group-hover:opacity-100 z-10">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="M18 6 6 18"/><path d="m6 6 12 12" stroke="currentColor" stroke-width="2.3"/></svg>
             </button>
             <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition flex items-center justify-center pointer-events-none">
-                <svg class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                </svg>
+                <svg class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4" stroke="var(--g3-icono-detalle,var(--g3-primario,#be202e))" stroke-width="2.3"/><path d="M7 4v16" stroke="var(--g3-icono-detalle,var(--g3-primario,#be202e))" stroke-width="2.3"/></svg>
             </div>
         `;
         gallery.appendChild(div);
@@ -740,7 +738,7 @@ function renderGallery() {
     addBtn.className = 'add-image-btn flex items-center justify-center h-24 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 hover:border-red-400 transition text-gray-400 hover:text-red-500';
     addBtn.innerHTML = `
         <div class="text-center">
-            <svg class="w-8 h-8 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <svg class="w-8 h-8 mx-auto mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="M5 12h14"/><path d="M12 5v14" stroke="currentColor" stroke-width="2.3"/></svg>
             <span class="text-xs">Agregar</span>
         </div>
     `;
