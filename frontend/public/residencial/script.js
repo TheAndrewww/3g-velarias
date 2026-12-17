@@ -651,10 +651,7 @@ function initContactForm() {
                 // Backup success msg
                 submitBtn.innerHTML = `
                     <span>¡Enviado! Redirigiendo...</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="var(--g3-icono-detalle,var(--g3-ok,#137333))" stroke-width="2.3"/></svg>
                 `;
                 submitBtn.style.background = '#10B981';
 
@@ -667,11 +664,7 @@ function initContactForm() {
             // Show error state
             submitBtn.innerHTML = `
                 <span>Error. Intente de nuevo</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="15" y1="9" x2="9" y2="15"/>
-                    <line x1="9" y1="9" x2="15" y2="15"/>
-                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12" stroke="var(--g3-icono-detalle,var(--g3-mal,#b4380e))" stroke-width="2.3"/><line x1="12" x2="12.01" y1="16" y2="16" stroke="var(--g3-icono-detalle,var(--g3-mal,#b4380e))" stroke-width="2.3"/></svg>
             `;
             submitBtn.style.background = '#EF4444';
         }
@@ -1141,10 +1134,7 @@ function initHeroCarousel() {
                 <span class="hero-carousel-card-badge">${capitalize(project.category)}</span>
                 <h3 class="hero-carousel-card-title">${project.title}</h3>
                 <p class="hero-carousel-card-location">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-trazo="3g"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" stroke="var(--g3-icono-detalle,var(--g3-primario,#be202e))" stroke-width="2.3" fill="var(--g3-icono-detalle,var(--g3-primario,#be202e))"/></svg>
                     ${project.location}
                 </p>
             </div>
